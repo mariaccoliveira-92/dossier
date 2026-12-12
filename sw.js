@@ -1,5 +1,5 @@
 // Bump CACHE when you publish a new version so phones pick it up.
-const CACHE = 'dossier-v11';
+const CACHE = 'dossier-v12';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192.png'])));
