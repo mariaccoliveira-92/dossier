@@ -45,20 +45,20 @@ input[type=search],input:not([type]),input[type=number],input[type=email],input[
 .loc{color:var(--muted);font-size:13px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pill{background:var(--ct);color:var(--cd);border-radius:20px;padding:2px 10px;font-weight:700;font-size:13px}
 .st.big{margin-top:2px}.st .s{font-size:15px}.st.big .s{font-size:20px}
-.stars{display:inline-flex;vertical-align:middle}
-.s{position:relative;display:inline-block;width:1em;font-size:15px;line-height:1.1;color:#d9d2c8}
-.s::before{content:'★'}
-.s::after{content:'★';position:absolute;left:0;top:0;width:var(--f,0%);overflow:hidden;color:#e59a12;pointer-events:none}
-.rate{display:flex;gap:6px;margin:6px 0}.rate .s{font-size:44px}
+.stars{display:inline-flex;gap:1px;vertical-align:middle}
+.s{position:relative;display:inline-block;width:1em;height:1em;font-size:15px}
+.s::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#e59a12 var(--f,0%),#d9d2c8 var(--f,0%));-webkit-mask:var(--star) center/100% 100% no-repeat;mask:var(--star) center/100% 100% no-repeat}
+:root{--star:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpolygon%20points%3D%2712.00%2C3.86%2014.59%2C9.30%2020.56%2C10.08%2016.18%2C14.22%2017.29%2C20.14%2012.00%2C17.26%206.71%2C20.14%207.82%2C14.22%203.44%2C10.08%209.41%2C9.30%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E")}
+.rate{display:flex;justify-content:center;gap:4px;margin:6px 0}
+.ctr{text-align:center}.ctr legend{width:100%;text-align:center}.rate .s{font-size:44px}
 .s button{position:absolute;top:0;height:100%;width:50%;background:none;border:0;padding:0;cursor:pointer;z-index:1}
 .s button:first-child{left:0}.s button:last-child{right:0}
 .s button:focus-visible{outline:2px solid var(--accentd)}
-.eur{font-weight:700;letter-spacing:1px}
-.eur b,.eur button{color:#c9c1b8;font-weight:700}
-.eur b.on,.eur button.on{color:var(--ink)}
-.eur.big{display:flex;gap:8px;margin:6px 0}
-.eur.big button{background:#fff;border:1.5px solid var(--line);border-radius:12px;font-size:22px;padding:8px 20px;min-height:44px;cursor:pointer}
-.eur.big button.on{border-color:var(--ink)}
+.eur{font-weight:700;letter-spacing:2px}
+.eur b,.eur button{color:#cfc7bc;font-weight:700}
+.eur b.on,.eur button.on{color:#2f7a5c}
+.eur.big{display:flex;gap:10px;margin:4px 0}
+.eur.big button{background:none;border:0;border-radius:0;font-size:30px;line-height:1;padding:6px 8px;min-width:44px;min-height:44px;cursor:pointer}
 .tag{background:var(--bad);color:#fff;border-radius:20px;padding:3px 11px;font-weight:700;font-size:13px;white-space:nowrap}
 .fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:0;background:var(--accent);color:var(--ink);font-size:34px;line-height:1;cursor:pointer;box-shadow:0 6px 18px #2f2b2840;z-index:4}
 .sheet{position:fixed;inset:0;background:var(--paper);overflow:auto;z-index:10}
@@ -230,7 +230,7 @@ function pform(p){p=p||{};
 function rform(pid,r){r=r||{};const ag=r.would_use_again!==false;
   return`<section class="sheet"><div class="bar"><button class="ghost" data-a="open" data-v="${pid}">← ${t('back')}</button></div>
   <form class="wrap" id="rf" data-pid="${pid}" data-id="${r.id||''}" data-file="${esc(r.file_path||'')}"><h2>${t(r.id?'editRev':'addRev')}</h2>
-  <fieldset><legend>${t('rating')}</legend>${rateInput(r.rating)}<input type="hidden" name="rating" value="${r.rating||''}"><small>${t('rateHint')}</small></fieldset>
+  <fieldset class="ctr"><legend>${t('rating')}</legend>${rateInput(r.rating)}<input type="hidden" name="rating" value="${r.rating||''}"><small>${t('rateHint')}</small></fieldset>
   <fieldset><legend>${t('again')}</legend><label class="inl"><input type="radio" name="again" value="1"${ag?' checked':''}> ${t('yes')}</label><label class="inl"><input type="radio" name="again" value="0"${ag?'':' checked'}> ${t('no')}</label></fieldset>
   <label id="rw"${ag?' hidden':''}>${t('reason')}<textarea name="reason" rows="3">${esc(r.blacklist_reason)}</textarea><small>${t('reasonHint')}</small></label>
   <label>${t('comment')}<textarea name="body" rows="4">${esc(r.body)}</textarea></label>
