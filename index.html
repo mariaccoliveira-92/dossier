@@ -3,56 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dossier</title>
+<title>Uniqlos’ Guide to Good Service</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#1d2a29">
+<meta name="theme-color" content="#3b2a3f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Dossier">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<meta name="apple-mobile-web-app-title" content="Uniqlos Guide">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
 <style>
-:root{--paper:#eef0ec;--card:#fbfcfa;--ink:#1d2a29;--muted:#5b6866;--line:#d3d9d2;--accent:#24408e;--ok:#1f7a4d;--bad:#b3261e;--badbg:#fbeceb}
+:root{--paper:#fdf7f2;--card:#fff;--ink:#3b2a3f;--muted:#7a6a78;--line:#eadfdc;--accent:#f0a22e;--accentd:#d98a12;--ok:#3d8b6a;--bad:#c9344a;--badbg:#fdeceb}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 'Source Sans 3',system-ui,sans-serif}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;line-height:1.15}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 'Nunito',system-ui,sans-serif}
+h1,h2,h3{font-family:'Fredoka','Nunito',system-ui,sans-serif;font-weight:600;margin:0;line-height:1.15}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:3px solid var(--accentd);outline-offset:2px}
+.c-home{--c:#f0a22e;--ct:#fbe9c4;--cd:#7a4a05}
+.c-events{--c:#d9578a;--ct:#fadbe7;--cd:#8a2850}
+.c-health{--c:#4f9a80;--ct:#d8efe6;--cd:#1f5f49}
+.c-pro{--c:#5b7fc7;--ct:#dbe5f8;--cd:#2b4a8a}
 .bar{background:var(--ink);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:5}
-.bar h1{font-size:22px}.sp{flex:1}
-.ghost{background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
-.wrap{max-width:720px;margin:0 auto;padding:14px 16px calc(96px + env(safe-area-inset-bottom))}
-input[type=search],input:not([type]),input[type=number],input[type=email],input[type=url],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 14px;cursor:pointer}
+.bar h1{font-size:18px;line-height:1.15;color:var(--accent);flex:1;min-width:0}.sp{display:none}
+.ghost{background:none;border:1px solid #ffffff44;color:#fff;border-radius:20px;padding:6px 14px;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
+input[type=search],input:not([type]),input[type=number],input[type=email],input[type=tel],input[type=url],select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:7px 16px;cursor:pointer;font-weight:600}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
-.card.ok{border-left-color:var(--ok)}.card.bad{border-left-color:var(--bad);background:var(--badbg)}
+.card{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:14px;margin-bottom:12px;cursor:pointer;box-shadow:0 2px 10px #3b2a3f14}
+.card.bad{background:var(--badbg);box-shadow:inset 0 0 0 2px #c9344a55}
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--c,var(--ink));color:#fff;display:grid;place-items:center;font:600 22px 'Fredoka',sans-serif}
+.av.c-home{color:var(--ink)}
+.av.sm{width:36px;height:36px;font-size:16px;background:var(--ink);color:#fff}
+.av.lg{width:72px;height:72px;font-size:34px}
+.cb{flex:1;min-width:0}
+.card h3{font-size:19px;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.meta{display:flex;gap:14px;color:var(--muted);font-size:14px;margin-top:4px;flex-wrap:wrap}
-.tag{background:var(--bad);color:#fff;border-radius:6px;padding:2px 9px;font-weight:600;font-size:14px;white-space:nowrap}
-.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 4px 14px #0003;z-index:4}
+.row.top{justify-content:flex-start;gap:12px}
+.meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;margin-top:6px;flex-wrap:wrap}
+.pill{background:var(--ct);color:var(--cd);border-radius:20px;padding:2px 10px;font-weight:700;font-size:13px}
+.st{color:#e59a12;letter-spacing:1px}.st.big{font-size:20px;margin-top:2px}
+.tag{background:var(--bad);color:#fff;border-radius:20px;padding:3px 11px;font-weight:700;font-size:13px;white-space:nowrap}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:0;background:var(--accent);color:var(--ink);font-size:34px;line-height:1;cursor:pointer;box-shadow:0 6px 18px #3b2a3f40;z-index:4}
 .sheet{position:fixed;inset:0;background:var(--paper);overflow:auto;z-index:10}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:600;cursor:pointer}
-.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin-bottom:8px}
+.hero h2{font-size:28px}
+.btn{background:var(--accent);color:var(--ink);border:0;border-radius:26px;padding:12px 22px;font-weight:700;cursor:pointer}
+.btn.alt{background:#fff;border:1.5px solid var(--line)}
 .btn:disabled{opacity:.5}
-.link{background:none;border:0;color:var(--accent);padding:4px 0;cursor:pointer;text-decoration:underline}
+.link{background:none;border:0;color:#a55f00;padding:4px 0;cursor:pointer;text-decoration:underline;font-weight:600}
 .link.bad{color:var(--bad)}
-.muted,small{color:var(--muted)}
+.muted,small{color:var(--muted)}.sm{font-size:13px}
 .empty{color:var(--muted);text-align:center;margin-top:40px}
-.flag{background:var(--bad);color:#fff;border-radius:10px;padding:8px 12px;font-weight:600;margin:12px 0}
-.rev{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:12px;padding:12px 14px;margin:10px 0}
-.rev.bad{border-left-color:var(--bad);background:var(--badbg)}
-.rev p{margin:6px 0}.why{font-weight:600;color:var(--bad)}.acts{display:flex;gap:16px;margin-top:6px}
-.info{display:flex;flex-direction:column;gap:4px;margin:10px 0}
-form label,form fieldset{display:block;margin:14px 0;border:0;padding:0}
+.flag{background:var(--bad);color:#fff;border-radius:16px;padding:10px 14px;font-weight:700;margin:12px 0;text-align:center}
+.rev{background:var(--card);border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 2px 10px #3b2a3f14}
+.rev.bad{background:var(--badbg)}
+.rev p{margin:8px 0}
+.verdict{display:inline-block;font-weight:700;margin-top:10px}
+.verdict.yes{color:var(--ok)}.verdict.no{color:var(--bad)}
+.why{font-weight:700;color:var(--bad)}
+.acts{display:flex;gap:16px;margin-top:8px}
+.info{display:flex;flex-direction:column;gap:4px;margin:10px 0;align-items:center;text-align:center}
+.info a{color:#a55f00;font-weight:600}
+form label,form fieldset{display:block;margin:16px 0;border:0;padding:0;font-weight:600}
 form legend{padding:0;margin-bottom:4px}
+form label small{font-weight:400}
 label.inl{display:inline-flex;gap:6px;margin-right:18px;align-items:center}
-.hint{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.hint{background:#fff;border-radius:16px;padding:10px 14px;margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 2px 10px #3b2a3f14}
 .login{max-width:420px;margin:0 auto;padding:18vh 24px 24px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
-.login h1{font-size:44px}
-#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:30;max-width:90%}
+.login h1{font-size:40px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:22px;z-index:30;max-width:90%}
 </style>
 </head>
 <body>
@@ -66,14 +87,14 @@ const SUPABASE_KEY = 'sb_publishable_m9c64SCCLQ0yWOhF_FA7Eg_KVbbvFBY';
 // ======================================================================================================================
 
 const T = {
-pt:{title:'Dossier',tag:'Fornecedores em que confiamos, e os que não.',signin:'Entrar com Google',out:'Sair',denied:'Esta conta não foi convidada.',deniedSub:'Pede ao administrador para adicionar o teu email Google.',
+pt:{title:'Uniqlos’ Guide to Good Service',tag:'Fornecedores em que confiamos, e os que não.',signin:'Entrar com Google',out:'Sair',denied:'Esta conta não foi convidada.',deniedSub:'Pede ao administrador para adicionar o teu email Google.',
 search:'Pesquisar fornecedor',all:'Todos',black:'Lista negra',c_home:'Casa e reparações',c_events:'Eventos e casamentos',c_health:'Saúde e bem-estar',c_pro:'Serviços profissionais',
 empty:'Nada por aqui. Toca em + para adicionar um fornecedor.',noRev:'Sem avaliações',dont:'Não usar',newp:'Novo fornecedor',editp:'Editar fornecedor',name:'Nome',cat:'Categoria',phone:'Telefone',email:'Email',web:'Website',notes:'Notas',
 save:'Guardar',edit:'Editar',del:'Apagar',addRev:'Adicionar avaliação',editRev:'Editar avaliação',rating:'Avaliação',again:'Voltavas a usar?',yes:'Sim',no:'Não',reason:'Motivo (obrigatório)',reasonHint:'Só factos e a tua experiência.',
 comment:'Comentário',quote:'Orçamento (€)',qnote:'Detalhe do orçamento',file:'Anexo (PDF ou foto, máx. 10 MB)',att:'Abrir anexo',back:'Voltar',yesAgain:'Voltava a usar',noAgain:'Não voltava a usar',
 err:'Algo correu mal. Tenta outra vez.',saved:'Guardado',big:'Ficheiro demasiado grande (máx. 10 MB).',confirm:'Apagar? Não dá para desfazer.',upd:'Nova versão disponível',refresh:'Atualizar',
 install:'Instalar app',iosHint:'Para instalar: toca em Partilhar e depois em "Adicionar ao ecrã principal".',ok:'Percebi',setup:'Falta colar o URL e a chave do Supabase no index.html.',reasonShort:'Escreve um motivo (mín. 5 letras).'},
-en:{title:'Dossier',tag:"Providers we trust, and the ones we don't.",signin:'Sign in with Google',out:'Sign out',denied:'This account has not been invited.',deniedSub:'Ask the admin to add your Google email.',
+en:{title:'Uniqlos’ Guide to Good Service',tag:"Providers we trust, and the ones we don't.",signin:'Sign in with Google',out:'Sign out',denied:'This account has not been invited.',deniedSub:'Ask the admin to add your Google email.',
 search:'Search providers',all:'All',black:'Blacklist',c_home:'Home and repairs',c_events:'Events and weddings',c_health:'Health and wellness',c_pro:'Professional services',
 empty:'Nothing here yet. Tap + to add a provider.',noRev:'No reviews',dont:'Do not use',newp:'New provider',editp:'Edit provider',name:'Name',cat:'Category',phone:'Phone',email:'Email',web:'Website',notes:'Notes',
 save:'Save',edit:'Edit',del:'Delete',addRev:'Add review',editRev:'Edit review',rating:'Rating',again:'Would you use again?',yes:'Yes',no:'No',reason:'Reason (required)',reasonHint:'Stick to facts and your own experience.',
@@ -129,8 +150,9 @@ function hint(){
   if(/iphone|ipad/i.test(navigator.userAgent))return`<div class="hint"><span>${t('iosHint')}</span><button class="link" data-a="hint">${t('ok')}</button></div>`;
   return'';
 }
+const ini=s=>(String(s||'?').trim()[0]||'?').toUpperCase();
 const card=p=>{const rs=revsOf(p.id),b=isBlack(p.id),a=avg(rs);
-  return`<article class="card${b?' bad':a>=4?' ok':''}" data-a="open" data-v="${p.id}"><div class="row"><h3>${esc(p.name)}</h3>${b?`<span class="tag">${t('dont')}</span>`:''}</div><div class="meta"><span>${t('c_'+p.category)}</span><span>${rs.length?`${stars(a)} ${a.toFixed(1)} (${rs.length})`:t('noRev')}</span></div></article>`};
+  return`<article class="card${b?' bad':''}" data-a="open" data-v="${p.id}"><div class="av c-${p.category}">${esc(ini(p.name))}</div><div class="cb"><div class="row"><h3>${esc(p.name)}</h3>${b?`<span class="tag">${t('dont')}</span>`:''}</div><div class="meta"><span class="pill c-${p.category}">${t('c_'+p.category)}</span>${rs.length?`<span class="st">${stars(a)}</span><span>${a.toFixed(1)} (${rs.length})</span>`:`<span>${t('noRev')}</span>`}</div></div></article>`};
 function listHTML(){
   const q=S.q.toLowerCase();
   const l=S.providers.filter(p=>{
@@ -157,15 +179,15 @@ function detail(p){
   const rs=revsOf(p.id),n=rs.filter(r=>!r.would_use_again).length,own=p.created_by===S.user.id||S.admin;
   const links=[p.phone&&`<a href="tel:${esc(p.phone)}">${esc(p.phone)}</a>`,p.email&&`<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`,p.website&&`<a href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">${esc(p.website)}</a>`].filter(Boolean);
   return`<section class="sheet"><div class="bar"><button class="ghost" data-a="close">← ${t('back')}</button></div><div class="wrap">
-  <h2>${esc(p.name)}</h2><p class="muted">${t('c_'+p.category)}</p>
+  <div class="hero"><div class="av lg c-${p.category}">${esc(ini(p.name))}</div><h2>${esc(p.name)}</h2><span class="pill c-${p.category}">${t('c_'+p.category)}</span>${rs.length?`<div class="st big">${stars(avg(rs))} <span class="muted sm">${avg(rs).toFixed(1)} (${rs.length})</span></div>`:''}</div>
   ${n?`<div class="flag">${t('dont')} (${n})</div>`:''}
   <div class="info">${links.join('')}${p.notes?`<p>${esc(p.notes)}</p>`:''}</div>
   ${own?`<div class="acts"><button class="link" data-a="editp" data-v="${p.id}">${t('edit')}</button><button class="link bad" data-a="delp" data-v="${p.id}">${t('del')}</button></div>`:''}
   <p><button class="btn" data-a="addr" data-v="${p.id}">${t('addRev')}</button></p>
   ${rs.length?rs.map(rev).join(''):`<p class="empty">${t('noRev')}</p>`}</div></section>`;
 }
-const rev=r=>`<div class="rev${r.would_use_again?'':' bad'}"><div class="row"><b>${esc(r.author_name)}</b><span class="muted">${fmt(r.created_at)}</span></div>
-<div>${stars(r.rating)} ${r.would_use_again?t('yesAgain'):t('noAgain')}</div>
+const rev=r=>`<div class="rev${r.would_use_again?'':' bad'}"><div class="row top"><div class="av sm">${esc(ini(r.author_name))}</div><div class="cb"><b>${esc(r.author_name)}</b><div class="muted sm">${fmt(r.created_at)}</div></div><span class="st">${stars(r.rating)}</span></div>
+<div class="verdict ${r.would_use_again?'yes':'no'}">${r.would_use_again?t('yesAgain'):t('noAgain')}</div>
 ${r.blacklist_reason?`<p class="why">${esc(r.blacklist_reason)}</p>`:''}${r.body?`<p>${esc(r.body)}</p>`:''}
 ${r.quote_amount!=null?`<p>${t('quote')}: ${money(r.quote_amount)}${r.quote_note?': '+esc(r.quote_note):''}</p>`:''}
 ${r.file_path?`<button class="link" data-a="file" data-v="${esc(r.file_path)}">${t('att')}</button>`:''}
